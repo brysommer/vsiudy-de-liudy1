@@ -14,6 +14,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-snap-type: y proximity;
 }
 
 body {
@@ -739,28 +740,15 @@ legend, .block h2 {
 .footer a { color: var(--ink); text-decoration: none; }
 .footer-hours { margin-top: 12px; color: var(--muted); }
 
-.segments {
-  height: 100svh;
-  overflow-y: auto;
-  scroll-snap-type: y mandatory;
-  scroll-behavior: smooth;
-  scrollbar-width: none;
-}
-
-.segments::-webkit-scrollbar { display: none; }
+.segments { margin-top: 48px; }
 
 .segment {
-  height: 100svh;
   width: min(1040px, calc(100% - 48px));
   margin: 0 auto;
   display: grid;
-  align-content: center;
   align-items: center;
-  gap: 20px;
-  padding: 28px 0;
-  overflow: hidden;
-  scroll-snap-align: start;
-  scroll-snap-stop: always;
+  gap: 48px;
+  padding: 56px 0;
 }
 
 .segment-mark {
@@ -805,22 +793,28 @@ legend, .block h2 {
   padding-bottom: 4px;
 }
 
-.segment-visual,
-.segment-visual.is-portrait {
-  position: relative;
-  width: min(414px, 100%, calc(42svh * 1.5));
-  aspect-ratio: 3 / 2;
+.segment-visual {
+  width: min(414px, 100%);
   margin-inline: auto;
   justify-self: center;
+}
+
+.segment-visual.is-portrait {
+  position: relative;
+  width: min(414px, 100%);
+  aspect-ratio: 3 / 2;
   overflow: hidden;
 }
 
-.segment-img,
+.segment-img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 .segment-visual.is-portrait .segment-img {
   position: absolute;
   inset: 0;
-  display: block;
-  width: 100%;
   height: 100%;
   object-fit: cover;
 }
@@ -993,9 +987,14 @@ main { padding-bottom: 12px; }
   .steppers { grid-template-columns: repeat(3, 1fr); }
   .areas { grid-template-columns: 1fr 1fr; }
   .hero-steps { grid-template-columns: repeat(3, 1fr); gap: 28px; }
-  .segment { grid-template-columns: 1.05fr 0.95fr; gap: 80px; }
-  .segment-visual,
-  .segment-visual.is-portrait { margin-inline: 0; justify-self: start; }
+  .segment {
+    min-height: 100svh;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 80px;
+    scroll-snap-align: start;
+  }
+  .segment-visual { margin-inline: 0; justify-self: start; width: min(414px, 100%); }
+  .segment-visual.is-portrait { width: min(414px, 100%); }
   .gallery-strip { height: min(52vh, 480px); }
   .collage {
     grid-template-columns: 1fr 1fr 1fr;
