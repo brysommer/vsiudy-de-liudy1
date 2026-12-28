@@ -565,7 +565,7 @@ export function Calculator() {
   }
 
   return (
-    <div className="wrap" id="rozrakhunok">
+    <div className="wrap reveal" id="rozrakhunok">
       <p className="progress">
         Крок {stepIndex + 1} з {steps.length}
       </p>

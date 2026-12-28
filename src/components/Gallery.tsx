@@ -168,7 +168,7 @@ export function Gallery({ photos }: { photos: StaticImageData[] }) {
   const photo = photos[index]
 
   return (
-    <section className="gallery" aria-label="Галерея інтер’єрів">
+    <section className="gallery reveal" aria-label="Галерея інтер’єрів">
       <div className="gallery-strip">
         {photos.map((item, itemIndex) => (
           <button

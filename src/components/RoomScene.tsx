@@ -1,11 +1,11 @@
 import viewCathedral from "@/lib/panorama/700x1000-825266219-1446830497509599-1646886682806707030-N__6aba9670253c4.webp"
 import viewSquare from "@/lib/panorama/700x1000-825266622-1446830437509605-7562632053758778962-N__6aba967290782.webp"
-import bareRoom from "@/lib/rooms/condition/Gemini_Generated_Image_ozr63eozr63eozr6.jpeg"
-import crackedScreed from "@/lib/rooms/condition/Gemini_Generated_Image_giqlr7giqlr7giql.jpeg"
-import demolitionRoom from "@/lib/rooms/condition/Gemini_Generated_Image_ykcypaykcypaykcy.jpeg"
-import plasteredRoom from "@/lib/rooms/condition/Gemini_Generated_Image_6bt91y6bt91y6bt9.jpeg"
+import bareRoom from "@/lib/rooms/condition/bare-aligned.jpg"
+import crackedScreed from "@/lib/rooms/condition/crack-aligned.jpg"
+import demolitionRoom from "@/lib/rooms/condition/demo-aligned.jpg"
+import plasteredRoom from "@/lib/rooms/condition/pour-aligned.jpg"
 import readyScreed from "@/lib/rooms/condition/Gemini_Generated_Image_nrye2dnrye2dnrye.png"
-import warmFloorRoom from "@/lib/rooms/condition/50976baf-0d70-46e6-851a-83eb68f84801.webp"
+import warmFloorRoom from "@/lib/rooms/condition/warm-aligned.webp"
 import {
   ceilingLabel,
   floorLabel,
@@ -112,7 +112,7 @@ export function RoomScene(props: SceneProps) {
             </div>
           ) : null}
           <div
-            className={props.wall === "plastered" ? "room-shot-view is-flush" : "room-shot-view"}
+            className="room-shot-view"
             style={{ ["--window-mask" as string]: `url("${readyScreed.src}")` }}
           >
             <img className="room-shot-city" src={viewCathedral.src} alt="" />

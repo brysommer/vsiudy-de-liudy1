@@ -498,10 +498,9 @@ legend, .block h2 {
 
 .room-shot-floor img {
   position: absolute;
-  width: calc(100% * 1338 / 1273);
-  height: calc(100% * 768 / 735);
-  left: calc(100% * -24 / 1273);
-  top: calc(100% * -15 / 735);
+  inset: 0;
+  width: 100%;
+  height: 100%;
   max-width: none;
   object-fit: fill;
 }
@@ -510,7 +509,6 @@ legend, .block h2 {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  clip-path: inset(0 0 0 calc(24 / 1338 * 100%));
   mask-image: linear-gradient(#000 0 0), var(--window-mask);
   mask-size: 100% 100%;
   mask-repeat: no-repeat;
@@ -522,8 +520,6 @@ legend, .block h2 {
   -webkit-mask-position: center;
   -webkit-mask-composite: xor;
 }
-
-.room-shot-view.is-flush { clip-path: none; }
 
 .room-shot-city {
   position: absolute;
@@ -753,7 +749,7 @@ legend, .block h2 {
 
 .segment-mark {
   display: block;
-  width: 48px;
+  width: 120px;
   height: 1px;
   background: var(--ink);
   margin-bottom: 18px;
@@ -797,6 +793,7 @@ legend, .block h2 {
   width: min(414px, 100%);
   margin-inline: auto;
   justify-self: center;
+  overflow: hidden;
 }
 
 .segment-visual.is-portrait {
@@ -838,6 +835,9 @@ legend, .block h2 {
 
 .collage-tall img { object-position: center 42%; }
 .collage-kitchen img { object-position: center 62%; }
+
+.collage-kitchen,
+.collage-bedroom { display: none; }
 
 .works-foot {
   width: min(960px, calc(100% - 32px));
@@ -981,6 +981,47 @@ legend, .block h2 {
 
 main { padding-bottom: 12px; }
 
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-ready .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition:
+      opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .reveal-ready .reveal.is-in {
+    opacity: 1;
+    transform: none;
+  }
+
+  .reveal-ready .segment-visual.reveal {
+    transition-delay: 0.12s;
+  }
+
+  .reveal-ready .collage-bedroom.reveal { transition-delay: 0.08s; }
+  .reveal-ready .collage-living.reveal { transition-delay: 0.16s; }
+
+  .reveal-ready .segment-mark {
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
+  }
+
+  .reveal-ready .segment-copy.is-in .segment-mark {
+    transform: scaleX(1);
+  }
+
+  .reveal-ready .segment-img {
+    transform: scale(1.06);
+    transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.12s;
+  }
+
+  .reveal-ready .segment-visual.is-in .segment-img {
+    transform: none;
+  }
+}
+
 @media (min-width: 720px) {
   .choices, .grid-2, .summary { grid-template-columns: 1fr 1fr; }
   .summary { column-gap: 28px; }
@@ -1001,6 +1042,8 @@ main { padding-bottom: 12px; }
     height: min(72vh, 680px);
   }
   .collage figure { aspect-ratio: auto; height: 100%; }
+  .collage-kitchen,
+  .collage-bedroom { display: block; }
   .footer-grid { grid-template-columns: 1.4fr 1fr 1fr; align-items: start; }
   .form.two { grid-template-columns: 1fr 1fr; }
 }

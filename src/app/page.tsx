@@ -50,34 +50,34 @@ const gallery = [
 const reasons = [
   {
     title: "Під ключ",
-    text: "Проєкт, ремонт і клінінг перед заїздом веде одна команда. Графіки майстрів, закупівлі й здачу об’єкта зводимо ми, тож інших підрядників шукати не потрібно.",
+    text: "Проєкт, ремонт і клінінг перед заїздом веде одна команда. Графіки майстрів, закупівлі й здачу об’єкта зводимо ми, тож шукати окремих підрядників і стикувати їх між собою не потрібно. Від першої розмови до ключів процес лишається в одних руках.",
     image: noteTurnkey,
     focus: "center 38%",
   },
   {
     title: "Прозорий розрахунок",
-    text: "Вартість робіт рахуємо відкрито і фіксуємо в договорі. До старту видно, що входить у суму і як зміниться кошторис, якщо зміниться обсяг.",
+    text: "Вартість робіт рахуємо відкрито і фіксуємо в договорі. До старту видно, що входить у суму і як зміниться кошторис, якщо зміниться обсяг. Калькулятор показує орієнтир по роботах у Луцьку та Луцькому районі, без вартості матеріалів.",
     image: noteEstimate,
   },
   {
     title: "Матеріали",
-    text: "Підбираємо матеріали під інтер’єр, маємо на них знижку і привозимо на об’єкт. Вам не потрібно об’їжджати склади і стикувати доставку з графіком робіт.",
+    text: "Підбираємо матеріали під інтер’єр, маємо на них знижку і привозимо на об’єкт. Вам не потрібно об’їжджати склади і стикувати доставку з графіком робіт. Колір, фактуру і кількість узгоджуємо заздалегідь, щоб ремонт не зупинявся через відсутню позицію.",
     image: noteMaterials,
   },
   {
-    title: "З проєктом і без",
-    text: "Готовий дизайн-проєкт беремо в роботу і втілюємо як є. Якщо проєкту ще немає, починаємо з ваших побажань і ведемо ремонт без окремого бюро.",
+    title: "Інтер’єр так, як ви хочете",
+    text: "Проєкту ще немає — дизайнер збере побажання і зробить його під ваш смак, планування і бюджет. Якщо проєкт у вас уже є, беремо його в роботу і виконуємо так, як задумано. Доводимо все до готового інтер’єру, без потреби шукати окреме бюро.",
     image: noteProject,
   },
   {
     title: "Зміни в процесі",
-    text: "Нові ідеї майже завжди з’являються вже на об’єкті. Перераховуємо обсяг і вносимо зміну, коли вона робить інтер’єр кращим.",
+    text: "Нові ідеї майже завжди з’являються вже на об’єкті, коли простір уже видно наживо. Коли зміна робить інтер’єр кращим, перераховуємо обсяг і вносимо її в роботу. До того, як майстри продовжать, ви бачите, як вона вплине на кошторис і на строк.",
     image: noteChanges,
     focus: "center 28%",
   },
   {
     title: "Строки і гарантія",
-    text: "Термін називаємо до початку робіт. На виконане даємо гарантію.",
+    text: "Термін називаємо до початку робіт, щоб ви могли планувати переїзд і свої справи. Графік тримаємо разом із майстрами і кажемо заздалегідь, якщо на об’єкті щось зміщується. На виконане даємо гарантію, тож після здачі є до кого звернутися.",
     image: noteWarranty,
     focus: "center 68%",
   },
@@ -88,10 +88,10 @@ export default function HomePage() {
     <main>
       <section className="works" aria-label="Інтер’єри">
         <div className="collage">
-          <figure className="collage-tall collage-kitchen">
-            <Image src={kitchen} alt="Кухня з дерев’яною стіною і нішею" fill priority sizes="(min-width: 720px) 34vw, 100vw" />
+          <figure className="collage-tall collage-kitchen reveal">
+            <Image src={kitchen} alt="Кухня з дерев’яною стіною і нішею" fill sizes="(min-width: 720px) 34vw, 100vw" />
           </figure>
-          <figure className="collage-tall">
+          <figure className="collage-tall collage-bedroom reveal">
             <Image
               src={bedroom}
               alt="Спальня з дерев’яним узголів’ям"
@@ -99,11 +99,11 @@ export default function HomePage() {
               sizes="(min-width: 720px) 34vw, 100vw"
             />
           </figure>
-          <figure className="collage-tall">
-            <Image src={fireplace} alt="Вітальня з каміном і диваном" fill sizes="(min-width: 720px) 34vw, 100vw" />
+          <figure className="collage-tall collage-living reveal">
+            <Image src={fireplace} alt="Вітальня з каміном і диваном" fill priority sizes="(min-width: 720px) 34vw, 100vw" />
           </figure>
         </div>
-        <div className="works-foot">
+        <div className="works-foot reveal">
           <p className="works-caption">Оздоблення, яке залишається після ремонту під ключ</p>
           <a className="scroll-down" href="#rozrakhunok">
             До розрахунку
@@ -114,7 +114,7 @@ export default function HomePage() {
       <section className="segments" aria-label="Чому обирають нас">
         {reasons.map((item) => (
           <article className="segment" key={item.title}>
-            <div className="segment-copy">
+            <div className="segment-copy reveal">
               <span className="segment-mark" aria-hidden="true" />
               <h2>{item.title}</h2>
               <p>{item.text}</p>
@@ -123,7 +123,7 @@ export default function HomePage() {
                 <a href="#rozrakhunok">Почати розрахунок →</a>
               </div>
             </div>
-            <div className={item.image.height > item.image.width ? "segment-visual is-portrait" : "segment-visual"}>
+            <div className={item.image.height > item.image.width ? "segment-visual is-portrait reveal" : "segment-visual reveal"}>
               <Image
                 src={item.image}
                 alt=""

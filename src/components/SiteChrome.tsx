@@ -29,7 +29,7 @@ export function SiteHeader() {
 export function SiteFooter() {
   return (
     <footer className="footer">
-      <div className="wrap footer-grid">
+      <div className="wrap footer-grid reveal">
         <div>
           <Logo />
           <p className="footer-hours">{brand.hours}</p>

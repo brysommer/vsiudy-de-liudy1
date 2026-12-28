@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import type { ReactNode } from "react"
 import { Manrope } from "next/font/google"
+import { Reveal } from "@/components/Reveal"
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome"
 import "./globals.css"
 
@@ -23,6 +24,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <SiteHeader />
         {children}
         <SiteFooter />
+        <Reveal />
       </body>
     </html>
   )
