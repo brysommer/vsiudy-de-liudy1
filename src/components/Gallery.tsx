@@ -11,13 +11,13 @@ import {
   type PointerEvent as ReactPointerEvent,
   type SyntheticEvent,
 } from "react"
-import type { StaticImageData } from "next/image"
+import type { GalleryPhoto } from "@/config/gallery"
 
 function pad(value: number) {
   return String(value).padStart(2, "0")
 }
 
-export function Gallery({ photos }: { photos: StaticImageData[] }) {
+export function Gallery({ photos }: { photos: GalleryPhoto[] }) {
   const dialogRef = useRef<HTMLDialogElement>(null)
   const trackRef = useRef<HTMLDivElement>(null)
   const paneRef = useRef<HTMLDivElement>(null)
@@ -165,21 +165,21 @@ export function Gallery({ photos }: { photos: StaticImageData[] }) {
     if (pan.current?.id === event.pointerId) pan.current = null
   }
 
-  const photo = photos[index]
+  const photo = photos[index]?.src
 
   return (
     <section className="gallery reveal" aria-label="Галерея інтер’єрів">
       <div className="gallery-strip">
         {photos.map((item, itemIndex) => (
           <button
-            key={item.src}
+            key={item.src.src}
             type="button"
             className="gallery-shot"
-            style={{ aspectRatio: `${item.width} / ${item.height}` }}
-            aria-label={`Відкрити фото ${itemIndex + 1}`}
+            style={{ aspectRatio: `${item.src.width} / ${item.src.height}` }}
+            aria-label={item.alt}
             onClick={() => openAt(itemIndex)}
           >
-            <Image src={item} alt="" sizes="40vw" />
+            <Image src={item.src} alt={item.alt} sizes="40vw" />
           </button>
         ))}
       </div>
@@ -215,7 +215,14 @@ export function Gallery({ photos }: { photos: StaticImageData[] }) {
             onClick={onTrackClick}
           >
             {photos.map((item) => (
-              <img key={item.src} src={item.src} alt="" width={item.width} height={item.height} draggable={false} />
+              <img
+                key={item.src.src}
+                src={item.src.src}
+                alt={item.alt}
+                width={item.src.width}
+                height={item.src.height}
+                draggable={false}
+              />
             ))}
           </div>
           <p className="viewer-count">
@@ -232,7 +239,7 @@ export function Gallery({ photos }: { photos: StaticImageData[] }) {
             >
               <img
                 src={photo.src}
-                alt=""
+                alt={photos[index]?.alt || ""}
                 draggable={false}
                 style={
                   photo.width >= photo.height

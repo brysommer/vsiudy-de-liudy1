@@ -25,7 +25,7 @@ body {
   line-height: 1.45;
 }
 
-button, input { font: inherit; font-size: 16px; }
+button, input, textarea { font: inherit; font-size: 16px; }
 
 button { cursor: pointer; }
 
@@ -71,10 +71,23 @@ h1 {
   letter-spacing: 0.08em;
   line-height: 1;
   text-transform: uppercase;
+  text-decoration: none;
 }
 
 .mark-name { font-weight: 600; }
 
+
+.site-nav {
+  display: flex;
+  gap: 18px;
+  margin-left: auto;
+}
+
+.site-nav a {
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 14px;
+}
 
 .phones {
   display: flex;
@@ -130,6 +143,79 @@ h1 {
 }
 
 .lead { color: var(--muted); max-width: 40rem; margin-top: 12px; }
+
+.panel h2 {
+  font-weight: 300;
+  font-size: clamp(32px, 4.4vw, 48px);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.offer {
+  padding: 56px 0 36px;
+}
+
+.offer-kicker {
+  margin-bottom: 14px;
+  color: var(--muted);
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.scope {
+  padding: 64px 0 8px;
+}
+
+.scope h2,
+.gallery-intro h2,
+.close-cta h2 {
+  font-size: clamp(32px, 4.4vw, 48px);
+  letter-spacing: -0.02em;
+  line-height: 1.12;
+}
+
+.scope-list {
+  list-style: none;
+  padding: 0;
+  margin: 28px 0 0;
+  display: grid;
+  gap: 22px;
+}
+
+.scope-list h3 {
+  font-size: 18px;
+  font-weight: 400;
+}
+
+.scope-list p {
+  margin-top: 8px;
+  color: var(--muted);
+  max-width: 36rem;
+}
+
+.gallery-intro {
+  padding-top: 64px;
+}
+
+.gallery-intro p {
+  margin-top: 12px;
+  color: var(--muted);
+  max-width: 36rem;
+}
+
+.close-cta {
+  padding: 72px 0 24px;
+}
+
+.close-cta p {
+  margin-top: 14px;
+  color: var(--muted);
+  max-width: 36rem;
+}
+
+#rozrakhunok { margin-top: 72px; }
 
 .hero-steps {
   list-style: none;
@@ -722,6 +808,96 @@ legend, .block h2 {
   padding: 36px 0 48px;
 }
 
+.home-services {
+  padding: 8px 0 12px;
+}
+
+.home-services h2 {
+  font-size: clamp(28px, 4vw, 40px);
+  letter-spacing: -0.02em;
+}
+
+.home-services ul {
+  list-style: none;
+  padding: 0;
+  margin: 22px 0 0;
+  display: grid;
+  gap: 10px;
+}
+
+.home-services a,
+.service-more a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.service {
+  padding: 56px 0 24px;
+}
+
+.service h2 {
+  margin-top: 36px;
+  font-size: clamp(24px, 3vw, 32px);
+  letter-spacing: -0.02em;
+}
+
+.service section p,
+.service-more {
+  margin-top: 12px;
+}
+
+.service section p {
+  color: var(--muted);
+  max-width: 40rem;
+}
+
+.service-list {
+  list-style: none;
+  padding: 0;
+  margin: 36px 0 0;
+  display: grid;
+  gap: 0;
+}
+
+.service-list a {
+  display: grid;
+  gap: 8px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+  text-decoration: none;
+}
+
+.service-list strong {
+  font-weight: 400;
+  font-size: 20px;
+}
+
+.service-list span {
+  color: var(--muted);
+  max-width: 40rem;
+}
+
+.service-more ul {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 0;
+  display: grid;
+  gap: 8px;
+}
+
+.service-group ul {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 0;
+  display: grid;
+  gap: 8px;
+}
+
+.service-group li {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+
 .footer-grid { display: grid; gap: 22px; }
 .footer h2 {
   font-size: 13px;
@@ -772,21 +948,45 @@ legend, .block h2 {
 
 .segment-actions {
   margin-top: 22px;
-  padding-top: 18px;
-  border-top: 1px solid var(--line);
   display: flex;
   flex-wrap: wrap;
-  gap: 16px 28px;
+  gap: 12px;
 }
 
 .segment-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0 18px;
   color: var(--ink);
+  background: transparent;
   text-decoration: none;
   font-size: 13px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  border-bottom: 1px solid var(--ink);
-  padding-bottom: 4px;
+  border: 1px solid var(--ink);
+}
+
+.segment-actions .action-calc {
+  color: #fff;
+  background: #1a1a1a;
+  border-color: #1a1a1a;
+}
+
+.segment-actions a:hover {
+  background: #1a1a1a;
+  color: #fff;
+}
+
+.segment-actions .action-calc:hover {
+  background: #333;
+  border-color: #333;
+}
+
+.segment-actions a:focus-visible {
+  outline: 3px solid rgba(243, 146, 11, 0.45);
+  outline-offset: 2px;
 }
 
 .segment-visual {
@@ -861,7 +1061,7 @@ legend, .block h2 {
   padding-bottom: 8px;
 }
 
-.gallery { margin-top: 64px; }
+.gallery { margin-top: 22px; }
 
 .gallery-strip {
   display: flex;
@@ -1028,6 +1228,9 @@ main { padding-bottom: 12px; }
   .steppers { grid-template-columns: repeat(3, 1fr); }
   .areas { grid-template-columns: 1fr 1fr; }
   .hero-steps { grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .scope-list { grid-template-columns: 1fr 1fr; gap: 28px 40px; }
+  .home-services ul { grid-template-columns: 1fr 1fr; gap: 12px 28px; }
+  .service-group ul { grid-template-columns: 1fr 1fr; gap: 0 28px; }
   .segment {
     min-height: 100svh;
     grid-template-columns: 1.05fr 0.95fr;
@@ -1046,4 +1249,176 @@ main { padding-bottom: 12px; }
   .collage-bedroom { display: block; }
   .footer-grid { grid-template-columns: 1.4fr 1fr 1fr; align-items: start; }
   .form.two { grid-template-columns: 1fr 1fr; }
+}
+
+.passport {
+  padding: 56px 0 72px;
+}
+
+.passport h1 {
+  margin-top: 8px;
+}
+
+.passport-card {
+  margin-top: 32px;
+  padding-top: 8px;
+}
+
+.passport-head h2 {
+  margin-top: 8px;
+  font-size: clamp(28px, 4vw, 40px);
+  letter-spacing: -0.02em;
+  line-height: 1.12;
+}
+
+.passport-stack {
+  display: grid;
+  gap: 14px;
+  margin-top: 8px;
+}
+
+.passport-upload {
+  display: grid;
+  gap: 10px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+  font-weight: 400;
+}
+
+.passport-files {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.passport-files img {
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+}
+
+.passport-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 400;
+}
+
+.passport-teaser {
+  margin-top: 18px;
+}
+
+.passport-sum {
+  margin-top: 10px;
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 300;
+  letter-spacing: -0.02em;
+}
+
+.passport-lock {
+  margin-top: 10px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+}
+
+.field textarea {
+  font-weight: 400;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  padding: 12px 0;
+  background: #fff;
+  width: 100%;
+  min-height: 96px;
+  resize: vertical;
+  color: var(--ink);
+}
+
+.passport .choices > .passport-upload,
+.passport .choices > .field,
+.passport .choices > .note,
+.passport .choices > .passport-stack {
+  grid-column: 1 / -1;
+}
+
+.passport .choices {
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.passport .choice {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 10px 18px;
+  border: 1px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  text-align: center;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.passport .choice.is-on,
+.passport .choice:hover {
+  background: #1a1a1a;
+  border-color: #1a1a1a;
+  color: #fff;
+  filter: none;
+}
+
+.passport .action-row {
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.passport .btn,
+.passport .text-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0 18px;
+  border: 1px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.passport .btn-primary,
+.passport .text-btn {
+  color: #fff;
+  background: #1a1a1a;
+  border-color: #1a1a1a;
+}
+
+.passport .btn-ghost:hover,
+.passport .btn-primary:hover,
+.passport .text-btn:hover {
+  filter: none;
+}
+
+.passport .btn-ghost:hover {
+  background: #1a1a1a;
+  color: #fff;
+}
+
+.passport .btn-primary:hover,
+.passport .text-btn:hover {
+  background: #333;
+  border-color: #333;
+  color: #fff;
+}
+
+.passport .btn:focus-visible,
+.passport .choice:focus-visible,
+.passport .text-btn:focus-visible {
+  outline: 3px solid rgba(243, 146, 11, 0.45);
+  outline-offset: 2px;
 }

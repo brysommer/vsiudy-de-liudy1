@@ -326,7 +326,7 @@ export function Calculator() {
   if (stepId === "start") {
     body = (
       <>
-        <h1>Розрахунок вартості ремонту під ключ</h1>
+        <h2>Розрахунок вартості ремонту під ключ</h2>
         <p className="lead">
           Орієнтовна вартість робіт у Луцьку та Луцькому районі за кілька хвилин. Матеріали в суму не входять.
         </p>
@@ -343,7 +343,7 @@ export function Calculator() {
   } else if (stepId === "condition") {
     body = (
       <>
-        <h1>Стан приміщення</h1>
+        <h2>Стан приміщення</h2>
         <p className="lead">Від цього залежить, чи ввійдуть у кошторис демонтаж, нова штукатурка або стяжка.</p>
         <RoomScene mode="condition" wall={wall} screed={screed} heating={heating} />
         <Choice
@@ -370,7 +370,7 @@ export function Calculator() {
   } else if (stepId === "rooms") {
     body = (
       <>
-        <h1>Площа та кімнати</h1>
+        <h2>Площа та кімнати</h2>
         <p className="lead">
           Площу поділено автоматично. Можна виправити кожну кімнату. Якщо зміните загальну площу або кількість
           кімнат, поділ виконається наново.
@@ -478,7 +478,7 @@ export function Calculator() {
   } else if (stepId === "result") {
     body = (
       <>
-        <h1>Попередній кошторис</h1>
+        <h2>Попередній кошторис</h2>
         <p className="lead">Лише роботи, без матеріалів. Сума орієнтовна і може змінитися після замірів на об’єкті.</p>
         <div className="total">
           <span>Орієнтовна вартість робіт</span>
@@ -631,7 +631,7 @@ function RoomFields({
 }) {
   return (
     <>
-      <h1>{room.name}</h1>
+      <h2>{room.name}</h2>
       {areaLabel ? <p className="lead">{areaLabel}</p> : null}
       {room.type !== "bathroom" ? (
         <RoomScene
