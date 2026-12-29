@@ -36,7 +36,7 @@ async function readRequest(request: Request): Promise<{ payload: unknown; upload
   return { payload: await request.json(), uploads: [] }
 }
 
-async function sendMail(id: string, estimate: ReturnType<typeof buildPassportEstimate>, pdfUrl: string) {
+async function sendMail(id: string, estimate: ReturnType<typeof buildPassportEstimate>, pdfUrl: string, pdf: Buffer) {
   const host = process.env.SMTP_HOST
   const user = process.env.SMTP_USER
   const pass = process.env.SMTP_PASS
@@ -63,6 +63,7 @@ async function sendMail(id: string, estimate: ReturnType<typeof buildPassportEst
       subject: mail.subject,
       text: mail.text,
       html: mail.html,
+      attachments: [{ filename: `${id}.pdf`, content: pdf, contentType: "application/pdf" }],
     })
     return { mailSent: true, mailMessage: "Заявку надіслано. Ми передзвонимо з цим паспортом." }
   } catch (error) {
@@ -106,11 +107,12 @@ export async function POST(request: Request) {
 
     const origin = new URL(request.url).origin
     const pdfUrl = `${origin}/api/passport/${id}/pdf`
-    const mail = await sendMail(id, estimate, pdfUrl)
+    const mail = await sendMail(id, estimate, pdfUrl, pdf)
 
     return json({
       id,
       pdfUrl: `/api/passport/${id}/pdf`,
+      pdfBase64: pdf.toString("base64"),
       ...publicEstimate(estimate),
       ...mail,
     })

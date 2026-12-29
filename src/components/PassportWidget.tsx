@@ -66,8 +66,17 @@ interface EstimateView {
 interface PassportView extends EstimateView {
   id: string
   pdfUrl: string
+  pdfBase64?: string
   mailSent: boolean
   mailMessage: string
+}
+
+function pdfHref(data: PassportView): string {
+  if (!data.pdfBase64) return data.pdfUrl
+  const binary = atob(data.pdfBase64)
+  const bytes = new Uint8Array(binary.length)
+  for (let index = 0; index < binary.length; index += 1) bytes[index] = binary.charCodeAt(index)
+  return URL.createObjectURL(new Blob([bytes], { type: "application/pdf" }))
 }
 
 const STEPS: StepId[] = [
@@ -250,7 +259,7 @@ export function PassportWidget() {
       const response = await fetch("/api/passport", { method: "POST", body: form })
       const data = (await response.json()) as PassportView & { error?: string }
       if (!response.ok) throw new Error(data.error || "Не вдалося зібрати паспорт.")
-      setPassport(data)
+      setPassport({ ...data, pdfUrl: pdfHref(data) })
       setPhase("result")
     } catch (err) {
       setError(err instanceof Error ? err.message : "Не вдалося зібрати паспорт.")
